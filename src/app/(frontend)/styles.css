@@ -1,0 +1,16 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, serif;
+  color: #313131;
+  background: #ffffff;
+}
+
+.cms-home {
+  padding: 3rem 1.5rem;
+}
+
+.cms-home a {
+  color: inherit;
+}

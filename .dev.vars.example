@@ -1,0 +1,2 @@
+# Local Wrangler secrets. Copy to .dev.vars. Do not commit real values.
+PAYLOAD_SECRET=replace-with-a-long-random-string
