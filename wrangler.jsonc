@@ -14,7 +14,7 @@
   "d1_databases": [
     {
       "binding": "D1",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e280a2f1-0d0d-4544-a8a0-685f8e03b06a",
       "database_name": "prodid-cms",
       "remote": false
     }

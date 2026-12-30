@@ -6,7 +6,7 @@ Runtime: Cloudflare Workers, using Payload's official Cloudflare path (OpenNext)
 Database: Cloudflare D1.
 Uploads: Cloudflare R2 through `@payloadcms/storage-r2`.
 
-Do not deploy from this step. `wrangler.jsonc` uses a placeholder D1 database id until a real database is created. Local commands use Wrangler's local D1 and R2 copies (`remote: false`). Set `PAYLOAD_CLOUDFLARE_REMOTE=true` and `"remote": true` only when talking to the deployed D1 database.
+`wrangler.jsonc` binds the `prodid-cms` D1 database. Local commands use Wrangler's local D1 and R2 copies (`remote: false`). Set `PAYLOAD_CLOUDFLARE_REMOTE=true` and `"remote": true` only when talking to the deployed D1 database.
 
 ## Prerequisites
 
