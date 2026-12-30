@@ -5,6 +5,7 @@ Payload CMS for the PRODid architecture studio site. The public website stays in
 Runtime: Cloudflare Workers, using Payload's official Cloudflare path (OpenNext).
 Database: Cloudflare D1.
 Uploads: Cloudflare R2 through `@payloadcms/storage-r2`.
+Password hashing uses `auth.passwordHashIterations: 100000`. Workers reject Payload's default 600000 PBKDF2 iterations.
 
 `wrangler.jsonc` binds the `prodid-cms` D1 database. Local commands use Wrangler's local D1 and R2 copies (`remote: false`). Set `PAYLOAD_CLOUDFLARE_REMOTE=true` and `"remote": true` only when talking to the deployed D1 database.
 

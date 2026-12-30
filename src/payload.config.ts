@@ -46,12 +46,41 @@ const isCLI = process.argv.some((value) => {
 const isProduction = process.env.NODE_ENV === 'production'
 const useRemoteBindings = process.env.PAYLOAD_CLOUDFLARE_REMOTE === 'true'
 
+const serializeLogValue = (value: unknown): unknown => {
+  if (value instanceof Error) {
+    return {
+      name: value.name,
+      message: value.message,
+      stack: value.stack,
+    }
+  }
+  if (Array.isArray(value)) {
+    return value.map(serializeLogValue)
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, nested]) => [
+        key,
+        serializeLogValue(nested),
+      ]),
+    )
+  }
+  return value
+}
+
 const createLog =
   (level: string, fn: typeof console.log) => (objOrMsg: object | string, msg?: string) => {
     if (typeof objOrMsg === 'string') {
       fn(JSON.stringify({ level, msg: objOrMsg }))
     } else {
-      fn(JSON.stringify({ level, ...objOrMsg, msg: msg ?? (objOrMsg as { msg?: string }).msg }))
+      const serialized = serializeLogValue(objOrMsg) as Record<string, unknown>
+      fn(
+        JSON.stringify({
+          level,
+          ...serialized,
+          msg: msg ?? (serialized.msg as string | undefined),
+        }),
+      )
     }
   }
 
@@ -105,6 +134,10 @@ export default buildConfig({
     RobotsSettings,
   ],
   editor: lexicalEditor(),
+  // Workers reject PBKDF2 above 100000 iterations. Payload 3.93+ defaults to 600000.
+  auth: {
+    passwordHashIterations: 100000,
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
