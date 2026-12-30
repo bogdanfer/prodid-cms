@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { pageSeoCollapsible } from '@/fields/seo'
+
 export const Contact: GlobalConfig = {
   slug: 'contact',
   label: 'Contact',
@@ -51,5 +53,6 @@ export const Contact: GlobalConfig = {
         { name: 'contactMissingUrlTitle', type: 'text' },
       ],
     },
+    pageSeoCollapsible,
   ],
 }

@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { pageSeoCollapsible } from '@/fields/seo'
+
 export const Journal: GlobalConfig = {
   slug: 'journal',
   label: 'Journal',
@@ -15,5 +17,6 @@ export const Journal: GlobalConfig = {
     { name: 'awardHeader', type: 'text', required: true },
     { name: 'festivalHeader', type: 'text', required: true },
     { name: 'yearHeader', type: 'text', required: true },
+    pageSeoCollapsible,
   ],
 }

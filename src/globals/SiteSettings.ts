@@ -5,7 +5,7 @@ export const SiteSettings: GlobalConfig = {
   label: 'Site Settings',
   admin: {
     group: 'Settings',
-    description: 'Studio name, subtitle, and document title.',
+    description: 'Studio identity, document title, favicon, and default SEO values.',
   },
   access: {
     read: () => true,
@@ -18,6 +18,32 @@ export const SiteSettings: GlobalConfig = {
       name: 'favicon',
       type: 'upload',
       relationTo: 'media',
+    },
+    {
+      name: 'siteName',
+      label: 'Site name',
+      type: 'text',
+      required: true,
+      admin: {
+        description: 'Used in titles, Open Graph site name, and fallbacks.',
+      },
+    },
+    {
+      name: 'description',
+      label: 'Default description',
+      type: 'textarea',
+      admin: {
+        description: 'Default meta description. Leave empty when the site has no description.',
+      },
+    },
+    {
+      name: 'ogImage',
+      label: 'Default social image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Used when a page does not set its own social share image.',
+      },
     },
   ],
 }

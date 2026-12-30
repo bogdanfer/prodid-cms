@@ -2,7 +2,6 @@ import fs from 'fs'
 import path from 'path'
 import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { seoPlugin } from '@payloadcms/plugin-seo'
 import { r2Storage } from '@payloadcms/storage-r2'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { buildConfig } from 'payload'
@@ -21,12 +20,12 @@ import { Journal } from './globals/Journal'
 import { Navigation } from './globals/Navigation'
 import { Practice } from './globals/Practice'
 import { ProjectsPage } from './globals/ProjectsPage'
+import { RobotsSettings } from './globals/RobotsSettings'
 import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 const siteName = process.env.SITE_NAME?.trim() || 'PRODID'
-const siteURL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
 
 const realpath = (value: string) => {
   try {
@@ -94,7 +93,17 @@ export default buildConfig({
     },
   },
   collections: [Projects, TeamMembers, Awards, Media, Users],
-  globals: [SiteSettings, Header, Navigation, Footer, Contact, Practice, ProjectsPage, Journal],
+  globals: [
+    SiteSettings,
+    Header,
+    Navigation,
+    Footer,
+    Contact,
+    Practice,
+    ProjectsPage,
+    Journal,
+    RobotsSettings,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -107,16 +116,6 @@ export default buildConfig({
   }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [
-    seoPlugin({
-      collections: ['projects'],
-      uploadsCollection: 'media',
-      tabbedUI: true,
-      generateTitle: ({ doc }) => (typeof doc?.title === 'string' ? doc.title : siteName),
-      generateURL: ({ doc }) => {
-        const slug = typeof doc?.slug === 'string' ? doc.slug : ''
-        return slug ? `${siteURL}/projects/${slug}` : siteURL
-      },
-    }),
     r2Storage({
       bucket: cloudflare.env.R2,
       collections: { media: true },

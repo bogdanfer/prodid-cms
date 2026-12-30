@@ -102,6 +102,7 @@ export interface Config {
     practice: Practice;
     'projects-page': ProjectsPage;
     journal: Journal;
+    'robots-settings': RobotsSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -112,6 +113,7 @@ export interface Config {
     practice: PracticeSelect<false> | PracticeSelect<true>;
     'projects-page': ProjectsPageSelect<false> | ProjectsPageSelect<true>;
     journal: JournalSelect<false> | JournalSelect<true>;
+    'robots-settings': RobotsSettingsSelect<false> | RobotsSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -151,7 +153,7 @@ export interface Project {
   id: number;
   title: string;
   /**
-   * URL segment. Generated from the title until you edit it. The homepage slug is "home".
+   * URL segment. Generated from the title until you edit it.
    */
   slug: string;
   status: 'completed' | 'in-progress';
@@ -194,14 +196,34 @@ export interface Project {
         id?: string | null;
       }[]
     | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-  };
+  /**
+   * Browser and search title, used as-is. Empty values fall back to the page title in code.
+   */
+  seoTitle?: string | null;
+  /**
+   * Meta description for search and social previews.
+   */
+  seoDescription?: string | null;
+  /**
+   * Optional override. Use a full URL (https://…) or a site path (/projects). Leave blank to use this page’s own URL.
+   */
+  canonicalUrl?: string | null;
+  /**
+   * When unchecked, the page emits noindex and is omitted from sitemap.xml.
+   */
+  robotsIndex?: boolean | null;
+  /**
+   * When unchecked, the page emits nofollow.
+   */
+  robotsFollow?: boolean | null;
+  /**
+   * Open Graph / Twitter image. Falls back to the site default when empty.
+   */
+  ogImage?: (number | null) | Media;
+  /**
+   * When unchecked, this URL is omitted from sitemap.xml. Ignored if “Allow search indexing” is off.
+   */
+  includeInSitemap?: boolean | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -428,13 +450,13 @@ export interface ProjectsSelect<T extends boolean = true> {
         count?: T;
         id?: T;
       };
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
+  seoTitle?: T;
+  seoDescription?: T;
+  canonicalUrl?: T;
+  robotsIndex?: T;
+  robotsFollow?: T;
+  ogImage?: T;
+  includeInSitemap?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -551,7 +573,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Studio name, subtitle, and document title.
+ * Studio identity, document title, favicon, and default SEO values.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -562,6 +584,18 @@ export interface SiteSetting {
   studioSubtitle: string;
   documentTitle: string;
   favicon?: (number | null) | Media;
+  /**
+   * Used in titles, Open Graph site name, and fallbacks.
+   */
+  siteName: string;
+  /**
+   * Default meta description. Leave empty when the site has no description.
+   */
+  description?: string | null;
+  /**
+   * Used when a page does not set its own social share image.
+   */
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -658,6 +692,30 @@ export interface Contact {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Browser and search title, used as-is. Empty values fall back to the page title in code.
+   */
+  seoTitle?: string | null;
+  /**
+   * Meta description for search and social previews.
+   */
+  seoDescription?: string | null;
+  /**
+   * Optional override. Use a full URL (https://…) or a site path (/projects). Leave blank to use this page’s own URL.
+   */
+  canonicalUrl?: string | null;
+  /**
+   * When unchecked, the page emits noindex and is omitted from sitemap.xml.
+   */
+  robotsIndex?: boolean | null;
+  /**
+   * When unchecked, the page emits nofollow.
+   */
+  robotsFollow?: boolean | null;
+  /**
+   * Open Graph / Twitter image. Falls back to the site default when empty.
+   */
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -701,6 +759,30 @@ export interface Practice {
   ctaHeading: string;
   ctaLabel: string;
   ctaHref: string;
+  /**
+   * Browser and search title, used as-is. Empty values fall back to the page title in code.
+   */
+  seoTitle?: string | null;
+  /**
+   * Meta description for search and social previews.
+   */
+  seoDescription?: string | null;
+  /**
+   * Optional override. Use a full URL (https://…) or a site path (/projects). Leave blank to use this page’s own URL.
+   */
+  canonicalUrl?: string | null;
+  /**
+   * When unchecked, the page emits noindex and is omitted from sitemap.xml.
+   */
+  robotsIndex?: boolean | null;
+  /**
+   * When unchecked, the page emits nofollow.
+   */
+  robotsFollow?: boolean | null;
+  /**
+   * Open Graph / Twitter image. Falls back to the site default when empty.
+   */
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -751,6 +833,30 @@ export interface ProjectsPage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Browser and search title, used as-is. Empty values fall back to the page title in code.
+   */
+  seoTitle?: string | null;
+  /**
+   * Meta description for search and social previews.
+   */
+  seoDescription?: string | null;
+  /**
+   * Optional override. Use a full URL (https://…) or a site path (/projects). Leave blank to use this page’s own URL.
+   */
+  canonicalUrl?: string | null;
+  /**
+   * When unchecked, the page emits noindex and is omitted from sitemap.xml.
+   */
+  robotsIndex?: boolean | null;
+  /**
+   * When unchecked, the page emits nofollow.
+   */
+  robotsFollow?: boolean | null;
+  /**
+   * Open Graph / Twitter image. Falls back to the site default when empty.
+   */
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -766,6 +872,50 @@ export interface Journal {
   awardHeader: string;
   festivalHeader: string;
   yearHeader: string;
+  /**
+   * Browser and search title, used as-is. Empty values fall back to the page title in code.
+   */
+  seoTitle?: string | null;
+  /**
+   * Meta description for search and social previews.
+   */
+  seoDescription?: string | null;
+  /**
+   * Optional override. Use a full URL (https://…) or a site path (/projects). Leave blank to use this page’s own URL.
+   */
+  canonicalUrl?: string | null;
+  /**
+   * When unchecked, the page emits noindex and is omitted from sitemap.xml.
+   */
+  robotsIndex?: boolean | null;
+  /**
+   * When unchecked, the page emits nofollow.
+   */
+  robotsFollow?: boolean | null;
+  /**
+   * Open Graph / Twitter image. Falls back to the site default when empty.
+   */
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Extra robots.txt disallow paths. /admin and /api are always blocked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "robots-settings".
+ */
+export interface RobotsSetting {
+  id: number;
+  /**
+   * Extra paths crawlers should not access. Use a site path with a leading slash. Built-in rules always include /admin and /api.
+   */
+  disallowPaths?:
+    | {
+        path: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -778,6 +928,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   studioSubtitle?: T;
   documentTitle?: T;
   favicon?: T;
+  siteName?: T;
+  description?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -863,6 +1016,12 @@ export interface ContactSelect<T extends boolean = true> {
         contactMissingUrlTitle?: T;
         id?: T;
       };
+  seoTitle?: T;
+  seoDescription?: T;
+  canonicalUrl?: T;
+  robotsIndex?: T;
+  robotsFollow?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -904,6 +1063,12 @@ export interface PracticeSelect<T extends boolean = true> {
   ctaHeading?: T;
   ctaLabel?: T;
   ctaHref?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  canonicalUrl?: T;
+  robotsIndex?: T;
+  robotsFollow?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -952,6 +1117,12 @@ export interface ProjectsPageSelect<T extends boolean = true> {
         project?: T;
         id?: T;
       };
+  seoTitle?: T;
+  seoDescription?: T;
+  canonicalUrl?: T;
+  robotsIndex?: T;
+  robotsFollow?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -965,6 +1136,27 @@ export interface JournalSelect<T extends boolean = true> {
   awardHeader?: T;
   festivalHeader?: T;
   yearHeader?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  canonicalUrl?: T;
+  robotsIndex?: T;
+  robotsFollow?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "robots-settings_select".
+ */
+export interface RobotsSettingsSelect<T extends boolean = true> {
+  disallowPaths?:
+    | T
+    | {
+        path?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

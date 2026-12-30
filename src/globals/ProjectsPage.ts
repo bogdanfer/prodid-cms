@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { pageSeoCollapsible } from '@/fields/seo'
+
 export const ProjectsPage: GlobalConfig = {
   slug: 'projects-page',
   label: 'Projects page',
@@ -62,5 +64,6 @@ export const ProjectsPage: GlobalConfig = {
         { name: 'project', type: 'relationship', relationTo: 'projects' },
       ],
     },
+    pageSeoCollapsible,
   ],
 }

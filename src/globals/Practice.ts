@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { pageSeoCollapsible } from '@/fields/seo'
+
 export const Practice: GlobalConfig = {
   slug: 'practice',
   label: 'Practice',
@@ -43,5 +45,6 @@ export const Practice: GlobalConfig = {
     { name: 'ctaHeading', type: 'text', required: true },
     { name: 'ctaLabel', type: 'text', required: true },
     { name: 'ctaHref', type: 'text', required: true },
+    pageSeoCollapsible,
   ],
 }

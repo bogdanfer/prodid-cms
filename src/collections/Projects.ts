@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { detailPageSeoFields } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
 
 export const Projects: CollectionConfig = {
@@ -112,5 +113,6 @@ export const Projects: CollectionConfig = {
         },
       ],
     },
+    ...detailPageSeoFields,
   ],
 }

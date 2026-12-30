@@ -6,6 +6,7 @@ import type {
   Navigation,
   Practice,
   ProjectsPage,
+  RobotsSetting,
   SiteSetting,
 } from '@/payload-types'
 
@@ -49,4 +50,9 @@ export async function getProjectsPage(): Promise<ProjectsPage> {
 export async function getJournal(): Promise<Journal> {
   const payload = await getPayloadClient()
   return payload.findGlobal({ slug: 'journal', depth: 0 })
+}
+
+export async function getRobotsSettings(): Promise<RobotsSetting> {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'robots-settings', depth: 0 })
 }

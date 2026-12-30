@@ -31,11 +31,6 @@ const payload = await getPayload({ config })
 const refresh = process.argv.includes('--refresh')
 const existing = await payload.count({ collection: 'projects' })
 
-if (!refresh && existing.totalDocs > 0) {
-  payload.logger.info('Seed skipped: projects already exist. Run with --refresh to rewrite the inventory content.')
-  process.exit(0)
-}
-
 type MediaKind = 'photo' | 'drawing'
 
 async function upsertMedia(sourceKey: string, filePath: string, alt: string, kind: MediaKind, caption?: string) {
@@ -74,6 +69,40 @@ async function upsertMedia(sourceKey: string, filePath: string, alt: string, kin
   })
   return created.id
 }
+
+async function seedFavicon() {
+  const faviconId = await upsertMedia(
+    'site-favicon',
+    path.join(assetsDir, 'favicon.svg'),
+    'PRODID',
+    'drawing',
+  )
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: {
+      studioName: STUDIO_NAME,
+      studioSubtitle: STUDIO_SUBTITLE,
+      documentTitle: DOCUMENT_TITLE,
+      favicon: faviconId,
+      siteName: STUDIO_NAME,
+    },
+    overrideAccess: true,
+  })
+  return faviconId
+}
+
+if (!refresh && existing.totalDocs > 0) {
+  await seedFavicon()
+  payload.logger.info('Seed skipped: projects already exist. Favicon was attached. Run with --refresh to rewrite the inventory content.')
+  process.exit(0)
+}
+
+const faviconId = await upsertMedia(
+  'site-favicon',
+  path.join(assetsDir, 'favicon.svg'),
+  'PRODID',
+  'drawing',
+)
 
 const media = {
   hero: await upsertMedia(
@@ -218,6 +247,13 @@ const projectData = {
   loadMoreLabel: 'Load More',
   creditsLine: 'Lorem ipsum',
   creditGroups: [{ count: 12 }, { count: 4 }],
+  seoTitle: '',
+  seoDescription: '',
+  canonicalUrl: '',
+  robotsIndex: true,
+  robotsFollow: true,
+  ogImage: null,
+  includeInSitemap: true,
   _status: 'published' as const,
 }
 
@@ -254,6 +290,10 @@ await payload.updateGlobal({
     studioName: STUDIO_NAME,
     studioSubtitle: STUDIO_SUBTITLE,
     documentTitle: DOCUMENT_TITLE,
+    favicon: faviconId,
+    siteName: STUDIO_NAME,
+    description: '',
+    ogImage: null,
   },
   overrideAccess: true,
 })
@@ -357,6 +397,12 @@ await payload.updateGlobal({
     ctaHeading: 'CURIOUS TO START A CONVERSATION OR DISCOVER THE PROJECTS WE CAN SHAPE TOGETHER?',
     ctaLabel: "Let's Talk",
     ctaHref: '/contact',
+    seoTitle: '',
+    seoDescription: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+    robotsFollow: true,
+    ogImage: null,
   },
   overrideAccess: true,
 })
@@ -388,6 +434,12 @@ await payload.updateGlobal({
       image: item.placeholder ? undefined : media.vistisoaraThumb,
       project: item.placeholder ? undefined : projectId,
     })),
+    seoTitle: '',
+    seoDescription: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+    robotsFollow: true,
+    ogImage: null,
   },
   overrideAccess: true,
 })
@@ -399,6 +451,33 @@ await payload.updateGlobal({
     awardHeader: 'Award',
     festivalHeader: 'Festival',
     yearHeader: 'Year',
+    seoTitle: '',
+    seoDescription: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+    robotsFollow: true,
+    ogImage: null,
+  },
+  overrideAccess: true,
+})
+
+await payload.updateGlobal({
+  slug: 'contact',
+  data: {
+    seoTitle: '',
+    seoDescription: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+    robotsFollow: true,
+    ogImage: null,
+  },
+  overrideAccess: true,
+})
+
+await payload.updateGlobal({
+  slug: 'robots-settings',
+  data: {
+    disallowPaths: [],
   },
   overrideAccess: true,
 })

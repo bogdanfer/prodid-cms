@@ -45,9 +45,11 @@ Local D1 and R2 bindings are simulated by Wrangler in `.wrangler/state`. Product
 
 Collections: Projects, Team members, Awards, Media, Users.
 
-Globals: Site Settings, Header, Navigation, Footer, Contact, Practice, Projects page, Journal.
+Globals: Site Settings, Header, Navigation, Footer, Contact, Practice, Projects page, Journal, Robots.txt.
 
-Seed copies strings and images from the current site inventory. Figma placeholders and Lorem stay as they are.
+Seed copies strings and images from the current site inventory, including `public/favicon.svg`. Figma placeholders and Lorem stay as they are.
+
+Page SEO fields: `seoTitle`, `seoDescription`, `canonicalUrl`, `robotsIndex`, `robotsFollow`, `ogImage`. Projects also have `includeInSitemap`. Site Settings holds site name, default description, and default social image. `/sitemap.xml` and `/robots.txt` read those fields.
 
 ## Checks
 

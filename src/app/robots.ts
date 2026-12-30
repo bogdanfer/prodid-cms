@@ -1,16 +1,9 @@
 import type { MetadataRoute } from 'next'
 
-import { siteUrl } from '@/lib/site'
+import { buildRobotsMetadata } from '@/lib/robots-settings'
 
-export default function robots(): MetadataRoute.Robots {
-  const origin = siteUrl()
+export const dynamic = 'force-dynamic'
 
-  return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: `${origin}/sitemap.xml`,
-    host: origin,
-  }
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  return buildRobotsMetadata()
 }
